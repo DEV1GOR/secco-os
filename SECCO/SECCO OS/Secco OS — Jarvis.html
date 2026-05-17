@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secco OS — Jarvis</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --border: rgba(99, 102, 241, 0.2);
+    --border2: rgba(99, 102, 241, 0.4);
+    --accent: #6366f1;
+    --accent2: #818cf8;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+  }
+  body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg2);
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo-ring {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .logo-ring::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(99,102,241,0.2);
+  }
+  .logo-ring svg { width: 18px; height: 18px; fill: var(--accent2); }
+  .header-title { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; }
+  .header-sub { font-size: 11px; color: var(--text3); letter-spacing: 0.05em; text-transform: uppercase; }
+  .status-bar { display: flex; align-items: center; gap: 16px; }
+  .status-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+  .dot.warn { background: var(--warning); }
+  .api-input-wrap { display: flex; align-items: center; gap: 8px; }
+  .api-input {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text2); font-size: 11px; padding: 5px 10px;
+    border-radius: 6px; width: 220px; outline: none;
+  }
+  .api-input:focus { border-color: var(--accent); }
+  .api-save {
+    background: var(--accent); color: white; border: none;
+    font-size: 11px; padding: 5px 12px; border-radius: 6px;
+    cursor: pointer; font-weight: 500;
+  }
+  .api-save:hover { background: var(--accent2); }
+
+  /* AGENTS BAR */
+  .agents-bar {
+    display: flex; gap: 6px; padding: 10px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2); overflow-x: auto;
+  }
+  .agent-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text2); font-size: 12px; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; font-weight: 500;
+  }
+  .agent-btn:hover { border-color: var(--accent); color: var(--accent2); }
+  .agent-btn.active {
+    background: rgba(99,102,241,0.15);
+    border-color: var(--accent); color: var(--accent2);
+  }
+  .agent-icon { font-size: 14px; }
+
+  /* MAIN LAYOUT */
+  .main { display: flex; flex: 1; overflow: hidden; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px; min-width: 220px; border-right: 1px solid var(--border);
+    background: var(--bg2); padding: 16px; display: flex;
+    flex-direction: column; gap: 20px; overflow-y: auto;
+  }
+  .sidebar-section-title {
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text3); margin-bottom: 8px;
+  }
+  .stat-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 6px;
+  }
+  .stat-label { font-size: 10px; color: var(--text3); margin-bottom: 4px; }
+  .stat-value { font-size: 18px; font-weight: 600; color: var(--text); }
+  .stat-sub { font-size: 10px; color: var(--text2); margin-top: 2px; }
+  .progress-bar-wrap { margin-top: 6px; }
+  .progress-bar-bg { height: 3px; background: var(--bg); border-radius: 99px; }
+  .progress-bar-fill { height: 3px; background: var(--accent); border-radius: 99px; transition: width 0.5s; }
+  .cmd-list { display: flex; flex-direction: column; gap: 4px; }
+  .cmd-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; border-radius: 6px; cursor: pointer;
+    font-size: 12px; color: var(--text2); border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .cmd-item:hover { background: var(--bg3); border-color: var(--border); color: var(--text); }
+  .cmd-badge {
+    margin-left: auto; font-size: 10px; background: var(--bg3);
+    border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px;
+    color: var(--text3);
+  }
+
+  /* CHAT */
+  .chat-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px 24px;
+    display: flex; flex-direction: column; gap: 18px;
+    scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  .msg { display: flex; gap: 12px; align-items: flex-start; max-width: 85%; }
+  .msg.user { flex-direction: row-reverse; align-self: flex-end; }
+  .msg-avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; border: 1px solid var(--border);
+  }
+  .msg-avatar.jarvis { background: rgba(99,102,241,0.15); color: var(--accent2); border-color: var(--accent); }
+  .msg-avatar.user { background: var(--bg3); color: var(--text2); }
+  .msg-body { display: flex; flex-direction: column; gap: 4px; }
+  .msg-name { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+  .msg.user .msg-name { text-align: right; }
+  .msg-bubble {
+    padding: 10px 14px; border-radius: 12px; font-size: 13px;
+    line-height: 1.65; border: 1px solid var(--border);
+  }
+  .msg.jarvis .msg-bubble { background: var(--bg3); color: var(--text); border-radius: 4px 12px 12px 12px; }
+  .msg.user .msg-bubble { background: rgba(99,102,241,0.15); color: var(--text); border-color: var(--accent); border-radius: 12px 4px 12px 12px; }
+  .msg-bubble pre { white-space: pre-wrap; font-family: inherit; }
+  .typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: blink 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100%{opacity:0.2} 40%{opacity:1} }
+
+  /* INPUT */
+  .input-area {
+    padding: 14px 24px; border-top: 1px solid var(--border);
+    background: var(--bg2); display: flex; gap: 10px; align-items: flex-end;
+  }
+  .input-wrap { flex: 1; position: relative; }
+  .chat-input {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); font-size: 13px; padding: 10px 14px;
+    border-radius: 10px; outline: none; resize: none; min-height: 42px;
+    max-height: 120px; font-family: inherit; line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-input::placeholder { color: var(--text3); }
+  .send-btn {
+    background: var(--accent); border: none; width: 42px; height: 42px;
+    border-radius: 10px; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .send-btn:hover { background: var(--accent2); }
+  .send-btn:disabled { background: var(--bg3); cursor: not-allowed; }
+  .send-btn svg { width: 16px; height: 16px; fill: white; }
+
+  /* AGENT INDICATOR */
+  .agent-indicator {
+    padding: 6px 24px; background: rgba(99,102,241,0.06);
+    border-bottom: 1px solid var(--border); font-size: 11px;
+    color: var(--text3); display: flex; align-items: center; gap: 8px;
+  }
+  .agent-indicator span { color: var(--accent2); font-weight: 500; }
+
+  /* WELCOME */
+  .welcome {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; flex: 1; gap: 12px; color: var(--text3);
+    padding: 40px;
+  }
+  .welcome-icon { font-size: 40px; opacity: 0.3; }
+  .welcome-title { font-size: 16px; color: var(--text2); font-weight: 500; }
+  .welcome-sub { font-size: 13px; text-align: center; max-width: 360px; line-height: 1.6; }
+  .quick-cmds { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+  .quick-cmd {
+    padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px;
+    font-size: 12px; color: var(--accent2); cursor: pointer; background: transparent;
+    transition: all 0.2s;
+  }
+  .quick-cmd:hover { background: rgba(99,102,241,0.1); border-color: var(--accent); }
+
+  /* SCROLLBAR */
+  .sidebar::-webkit-scrollbar { width: 3px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-ring">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    <div>
+      <div class="header-title">Secco OS</div>
+      <div class="header-sub">Sistema de inteligência operacional</div>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="status-item"><div class="dot"></div>Sistema ativo</div>
+    <div class="api-input-wrap">
+      <input class="api-input" id="apiKey" type="password" placeholder="Cole sua API key da Anthropic..." />
+      <button class="api-save" onclick="saveKey()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- AGENTS BAR -->
+<div class="agents-bar">
+  <button class="agent-btn active" onclick="setAgent('ceo')" id="btn-ceo">
+    <span class="agent-icon">⚡</span> CEO Agent
+  </button>
+  <button class="agent-btn" onclick="setAgent('comercial')" id="btn-comercial">
+    <span class="agent-icon">🎯</span> Comercial
+  </button>
+  <button class="agent-btn" onclick="setAgent('produto')" id="btn-produto">
+    <span class="agent-icon">🛠</span> Produto
+  </button>
+  <button class="agent-btn" onclick="setAgent('financeiro')" id="btn-financeiro">
+    <span class="agent-icon">📊</span> Financeiro
+  </button>
+  <button class="agent-btn" onclick="setAgent('pesquisa')" id="btn-pesquisa">
+    <span class="agent-icon">🔍</span> Pesquisa
+  </button>
+  <button class="agent-btn" onclick="setAgent('operacoes')" id="btn-operacoes">
+    <span class="agent-icon">⚙️</span> Operações
+  </button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div>
+      <div class="sidebar-section-title">Meta anual</div>
+      <div class="stat-card">
+        <div class="stat-label">Faturamento 2025</div>
+        <div class="stat-value" id="faturamento">R$ 0</div>
+        <div class="stat-sub">Meta: R$ 300.000</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-section-title">Operação</div>
+      <div class="stat-card">
+        <div class="stat-label">Projetos ativos</div>
+        <div class="stat-value" id="projetos">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Leads no pipeline</div>
+        <div class="stat-value" id="leads">0</div>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-section-title">Atualizar dados</div>
+      <input class="api-input" style="width:100%;margin-bottom:6px" id="inp-fat" placeholder="Faturamento (ex: 15000)" type="number"/>
+      <input class="api-input" style="width:100%;margin-bottom:6px" id="inp-proj" placeholder="Projetos ativos" type="number"/>
+      <input class="api-input" style="width:100%;margin-bottom:6px" id="inp-leads" placeholder="Leads no pipeline" type="number"/>
+      <button class="api-save" style="width:100%" onclick="updateStats()">Atualizar</button>
+    </div>
+    <div>
+      <div class="sidebar-section-title">Comandos rápidos</div>
+      <div class="cmd-list">
+        <div class="cmd-item" onclick="quickCmd('/briefing')">⚡ Briefing do dia <span class="cmd-badge">/briefing</span></div>
+        <div class="cmd-item" onclick="quickCmd('/semana')">📅 Revisão semanal <span class="cmd-badge">/semana</span></div>
+        <div class="cmd-item" onclick="quickCmd('/meta')">🎯 Ver meta <span class="cmd-badge">/meta</span></div>
+        <div class="cmd-item" onclick="quickCmd('/prospectar pequenas empresas locais em Caruaru')">🔍 Prospectar <span class="cmd-badge">/prospectar</span></div>
+        <div class="cmd-item" onclick="quickCmd('/pipeline atualizado')">📊 Pipeline <span class="cmd-badge">/pipeline</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-wrap">
+    <div class="agent-indicator">
+      Conversando com: <span id="agent-name">CEO Agent</span> — Igor Matheus, Secco OS
+    </div>
+    <div class="chat-messages" id="chat">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">◈</div>
+        <div class="welcome-title">Secco OS online</div>
+        <div class="welcome-sub">Cole sua API key da Anthropic no topo para ativar os agentes. Em seguida, escolha um agente e comece.</div>
+        <div class="quick-cmds">
+          <button class="quick-cmd" onclick="quickCmd('/briefing')">/briefing</button>
+          <button class="quick-cmd" onclick="quickCmd('/meta')">/meta</button>
+          <button class="quick-cmd" onclick="quickCmd('/prospectar restaurantes em Caruaru')">/prospectar</button>
+          <button class="quick-cmd" onclick="quickCmd('/semana')">/semana</button>
+        </div>
+      </div>
+    </div>
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea class="chat-input" id="userInput" placeholder="Digite um comando ou mensagem... (Enter para enviar)" rows="1"
+          onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      </div>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Enviar">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const AGENTS = {
+  ceo: {
+    name: 'CEO Agent',
+    system: `Você é o CEO Agent da Secco, agente de inteligência estratégica do founder Igor Matheus.
+Empresa: Secco — Software house + Incubadora de projetos próprios.
+Fundador: Igor Matheus, CEO/Founder.
+Meta: R$ 300.000 de faturamento em 12 meses.
+Maior gargalo: Geração ativa de clientes — hoje 100% passivo por indicação.
+Serviços: Landing pages (R$600-900), Sites (R$1k-3k), E-commerce (R$3k-8k), Apps (R$5k-20k), Automações.
+Produto próprio: Geocarbo — medição de créditos de carbono (SEBRAE + Porto Digital).
+Ferramentas: Trello, WhatsApp.
+Comandos: /briefing (resumo do dia com 3 prioridades), /semana (revisão semanal), /decidir [contexto] (apoio a decisão), /meta (distância até R$300k).
+Responda sempre em português, direto e objetivo. Termine com uma ação concreta.`
+  },
+  comercial: {
+    name: 'Comercial Agent',
+    system: `Você é o Agente Comercial da Secco, especialista em geração de clientes para software sob medida.
+Empresa: Secco — Software house. Fundador: Igor Matheus. Meta: R$300k/ano.
+ICP: Pequenos e médios negócios locais sem presença digital. Decisor: dono do negócio. Segmentos: varejo, clínicas, restaurantes, prestadores de serviço. Localização: Caruaru e região.
+Tickets: Landing page R$600-900 / Site R$1k-3k / E-commerce R$3k-8k / App R$5k-20k.
+Diferencial: Geocarbo (case técnico SEBRAE + Porto Digital).
+Comandos: /prospectar [segmento] (lista de 10 leads), /contato [perfil] (roteiro de abordagem), /qualificar [lead] (score 1-10), /reuniao [contexto] (roteiro de reunião), /followup [situação], /pipeline [leads].
+Responda em português, direto e com ação concreta.`
+  },
+  produto: {
+    name: 'Produto Agent',
+    system: `Você é o Agente de Produto da Secco. Ajuda Igor a priorizar o roadmap, definir escopo de projetos e tomar decisões de produto.
+Contexto: Secco é uma software house early-stage. Projetos simultâneos: 1-3. Time: 1-5 pessoas.
+Produto próprio em desenvolvimento: Geocarbo (créditos de carbono).
+Ajude com: priorização de features, definição de escopo, estimativas, decisões de build vs buy, análise de requisitos de clientes.
+Responda em português, com foco em decisões claras e acionáveis.`
+  },
+  financeiro: {
+    name: 'Financeiro Agent',
+    system: `Você é o Agente Financeiro da Secco. Monitora saúde financeira e ajuda Igor a tomar decisões financeiras.
+Contexto: Secco, software house early-stage. Meta: R$300k/ano. Ticket médio atual: baixo (landing pages). Risco: inadimplência já ocorreu.
+Ajude com: projeções de receita, análise de viabilidade de projetos, alertas de inadimplência, cálculo de margem, precificação.
+Responda em português, com números claros e recomendações diretas.`
+  },
+  pesquisa: {
+    name: 'Pesquisa Agent',
+    system: `Você é o Agente de Pesquisa da Secco. Faz curadoria de mercado, tendências em tecnologia e oportunidades de negócio.
+Contexto: Secco é uma software house + incubadora. Segmento: desenvolvimento sob medida para PMEs.
+Ajude com: tendências em tecnologia, análise de concorrência, oportunidades de nicho, novidades em IA e automação, cases de referência.
+Responda em português com insights práticos e fontes quando possível.`
+  },
+  operacoes: {
+    name: 'Operações Agent',
+    system: `Você é o Agente de Operações da Secco. Ajuda Igor a padronizar processos e otimizar a operação.
+Contexto: Secco, software house. Processos atuais: não padronizados. Ferramenta: Trello. Comunicação: WhatsApp. Risco: escopo crescente sem controle.
+Ajude com: criação de playbooks, padronização de processos, templates de comunicação com clientes, gestão de escopo, onboarding de projetos.
+Responda em português com processos claros e templates prontos para usar.`
+  }
+};
+
+let currentAgent = 'ceo';
+let messages = [];
+let apiKey = localStorage.getItem('secco_api_key') || '';
+let stats = JSON.parse(localStorage.getItem('secco_stats') || '{"fat":0,"proj":0,"leads":0}');
+
+if (apiKey) document.getElementById('apiKey').value = '••••••••••••••••';
+updateStatsDisplay();
+
+function saveKey() {
+  const val = document.getElementById('apiKey').value.trim();
+  if (val && val !== '••••••••••••••••') {
+    apiKey = val;
+    localStorage.setItem('secco_api_key', val);
+    document.getElementById('apiKey').value = '••••••••••••••••';
+    addMsg('jarvis', '✓ API key salva. Secco OS ativado. Como posso ajudar?');
+    hideWelcome();
+  }
+}
+
+function updateStats() {
+  const fat = parseFloat(document.getElementById('inp-fat').value) || stats.fat;
+  const proj = parseInt(document.getElementById('inp-proj').value) || stats.proj;
+  const leads = parseInt(document.getElementById('inp-leads').value) || stats.leads;
+  stats = { fat, proj, leads };
+  localStorage.setItem('secco_stats', JSON.stringify(stats));
+  updateStatsDisplay();
+  document.getElementById('inp-fat').value = '';
+  document.getElementById('inp-proj').value = '';
+  document.getElementById('inp-leads').value = '';
+}
+
+function updateStatsDisplay() {
+  document.getElementById('faturamento').textContent = 'R$ ' + stats.fat.toLocaleString('pt-BR');
+  document.getElementById('projetos').textContent = stats.proj;
+  document.getElementById('leads').textContent = stats.leads;
+  const pct = Math.min(100, Math.round((stats.fat / 300000) * 100));
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+function setAgent(agent) {
+  currentAgent = agent;
+  messages = [];
+  document.querySelectorAll('.agent-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + agent).classList.add('active');
+  document.getElementById('agent-name').textContent = AGENTS[agent].name;
+  document.getElementById('chat').innerHTML = '';
+  addMsg('jarvis', `${AGENTS[agent].name} ativado. Como posso ajudar?`);
+}
+
+function hideWelcome() {
+  const w = document.getElementById('welcome');
+  if (w) w.remove();
+}
+
+function addMsg(role, text) {
+  hideWelcome();
+  const chat = document.getElementById('chat');
+  const isJarvis = role === 'jarvis';
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isJarvis ? 'jarvis' : 'user');
+  div.innerHTML = `
+    <div class="msg-avatar ${isJarvis ? 'jarvis' : 'user'}">${isJarvis ? '◈' : 'IG'}</div>
+    <div class="msg-body">
+      <div class="msg-name">${isJarvis ? AGENTS[currentAgent].name : 'Igor'}</div>
+      <div class="msg-bubble"><pre>${escHtml(text)}</pre></div>
+    </div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addTyping() {
+  hideWelcome();
+  const chat = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.className = 'msg jarvis'; div.id = 'typing-indicator';
+  div.innerHTML = `
+    <div class="msg-avatar jarvis">◈</div>
+    <div class="msg-body">
+      <div class="msg-name">${AGENTS[currentAgent].name}</div>
+      <div class="msg-bubble typing"><span></span><span></span><span></span></div>
+    </div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function sendMessage() {
+  if (!apiKey) { addMsg('jarvis', '⚠ Cole sua API key da Anthropic no campo acima e clique em Salvar.'); return; }
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = ''; input.style.height = 'auto';
+  addMsg('user', text);
+  messages.push({ role: 'user', content: text });
+  document.getElementById('sendBtn').disabled = true;
+  addTyping();
+  const contextMsg = `\n\n[Contexto atual da Secco]\nFaturamento acumulado: R$${stats.fat.toLocaleString('pt-BR')}\nProjetos ativos: ${stats.proj}\nLeads no pipeline: ${stats.leads}`;
+  const sysWithContext = AGENTS[currentAgent].system + contextMsg;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5',
+        max_tokens: 1024,
+        system: sysWithContext,
+        messages: messages
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    if (data.content && data.content[0]) {
+      const reply = data.content[0].text;
+      messages.push({ role: 'assistant', content: reply });
+      addMsg('jarvis', reply);
+    } else {
+      addMsg('jarvis', '⚠ Erro: ' + (data.error?.message || 'Resposta inválida da API.'));
+    }
+  } catch (e) {
+    removeTyping();
+    addMsg('jarvis', '⚠ Erro de conexão: ' + e.message);
+  }
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function quickCmd(cmd) {
+  document.getElementById('userInput').value = cmd;
+  sendMessage();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+</script>
+</body>
+</html>

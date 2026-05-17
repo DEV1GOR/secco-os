@@ -1,0 +1,242 @@
+{
+  "main": {
+    "id": "13ea5e753e668a44",
+    "type": "split",
+    "children": [
+      {
+        "id": "35b7131c9142b05d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7e5ca58d48ddb04c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "SECCO OS/01_Projetos/Projeto Alpha.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Projeto Alpha"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "b79a77fc9417f2a2",
+    "type": "split",
+    "children": [
+      {
+        "id": "6a0d7ae28fe3e06e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d514e4da08aee0cb",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "5ba7a57eb8ca4780",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "814dcca5e98cd968",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "5e4dce8a875c23e3",
+    "type": "split",
+    "children": [
+      {
+        "id": "5b64582f7f6ee94c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0625eced675c9300",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "fb59effbadd22ad6",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "28ff0ebde7303e20",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "fb0ab613e5863093",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "f2a06105d378c56a",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          },
+          {
+            "id": "e049b71347303ad9",
+            "type": "leaf",
+            "state": {
+              "type": "copilot-chat-view",
+              "state": {},
+              "icon": "message-square",
+              "title": "Copilot"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 526.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false,
+      "copilot:Open Copilot Chat": false,
+      "smart-connections:Smart Connections: Open connections view": false,
+      "smart-connections:Toggle Footer Connections": false,
+      "smart-connections:Smart Connections: Open random connection": false,
+      "smart-connections:Smart Lookup: Open lookup view": false,
+      "obsidian-git:Open Git source control": false,
+      "templater-obsidian:Templater": false
+    }
+  },
+  "active": "d514e4da08aee0cb",
+  "lastOpenFiles": [
+    "02_Areas/Arquitetura.md",
+    "SECCO OS/01_Projetos/Projeto Alpha.md",
+    "02_Areas",
+    "SECCO OS/04_Arquivos",
+    "SECCO OS/03_Agentes_IA",
+    "SECCO OS/02_Areas",
+    "SECCO OS/01_Projetos",
+    "SECCO OS/00_Templates",
+    "SECCO OS/01 - Agentes/CEO Agent.md",
+    "SECCO OS/02 - Templates/Briefing Diario.md",
+    "SECCO OS/00 - Base de Contexto/Secco OS — Base de Contexto.md",
+    "SECCO OS/01 - Agentes/Comercial Agent.md",
+    "SECCO OS/Secco OS — Jarvis.html.zip",
+    "Sem título.md",
+    "SECCO OS/00 - Base de Contexto/Secco OS — Jarvis.html",
+    "SECCO OS/Secco OS — Jarvis 1.html",
+    "SECCO OS/Secco OS — Jarvis.html",
+    "Teste.md",
+    "SECCO OS/02 - Templates/Briefing Diário.md",
+    "SECCO OS/02 - Templates/Secco OS 02.md",
+    "02_Projetos/GeoCarbo.md",
+    "2026-05-12.md",
+    "01_Empresa/Sem título.md",
+    "01_Empresa/Visão secco.md",
+    "copilot/copilot-conversations/Aja_como_um_Arquiteto_de_Software._Com_base_na_nota@20260511_085942.md",
+    "copilot/copilot-custom-prompts/Clip YouTube Transcript.md",
+    "copilot/copilot-custom-prompts/Clip Web Page.md",
+    "copilot/copilot-custom-prompts/Rewrite as tweet thread.md",
+    "copilot/copilot-custom-prompts/Rewrite as tweet.md",
+    "copilot/copilot-custom-prompts/Remove URLs.md",
+    "copilot/copilot-custom-prompts/Generate glossary.md",
+    "copilot/copilot-custom-prompts/Generate table of contents.md",
+    "copilot/copilot-custom-prompts/Make longer.md",
+    "copilot/copilot-custom-prompts/Make shorter.md",
+    "copilot/copilot-custom-prompts/Emojify.md",
+    "copilot/copilot-custom-prompts/Explain like I am 5.md",
+    "Sem título.canvas",
+    "Sem título 1.canvas"
+  ]
+}
